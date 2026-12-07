@@ -27,7 +27,8 @@ Alle onderstaande instellingen zijn via het touchscreen en via Home Assistant aa
 
 | Instelling | Opties / Bereik | Standaard | Home Assistant entiteit | Beschrijving |
 | :-- | :-- | :-- | :-- | :-- |
-| **Backup °min drempel** | 0 t/m 100 °C·min (stap 5) | 40 °C·min | `number.backup_heater_degmin_threshold` | Graadminutendrempel voor het inschakelen van de backupverwarming tijdens cv-bedrijf. Zodra het cumulatieve tekort tussen setpoint en actuele watertemperatuur deze drempel overschrijdt, schakelt de backup in. Een hogere waarde bespaart stroom; een lagere waarde geeft sneller comfort. |
+| **Backup °min drempel** | 0 t/m 600 °C·min (stap 5) | 40 °C·min | `number.backup_heater_degmin_threshold` | Graadminutendrempel voor het inschakelen van de backupverwarming tijdens cv-bedrijf. Zodra het cumulatieve tekort tussen setpoint en actuele watertemperatuur deze drempel overschrijdt, schakelt de backup in. Een hogere waarde bespaart stroom; een lagere waarde geeft sneller comfort. |
+| **Stop delta backup element** | 0.0 t/m 10.0 °C (stap 0.1) | 2.0 °C | `number.backup_heater_stop_delta` | Temperatuur marge waarop het backupelement weer uitschakelt: zowel de gemeten als de op het opwarmtempo voorspelde aanvoertemperatuur moet `setpoint + delta` halen. Op 0.0 schakelt het element uit zodra het setpoint (voorspeld) wordt bereikt. Een grotere marge geeft meer warmtebuffer en minder schakelcycli, maar verbruikt meer elektriciteit. |
 
 ---
 
